@@ -13,7 +13,7 @@
 
 ---
 
-**What does this screen need so people can finish their task?** Give Codex a screen, flow or screenshot. Design Team guides it through the project, selects methods from twelve repositories and returns the plan, review or working change you asked for.
+**What does this screen need so people can finish their task?** Give Codex a screen, flow or screenshot. Design Team guides it through the project, selects methods from thirteen repositories and returns the plan, review or working change you asked for.
 
 > [!NOTE]
 > The package installs the coordinating skill and its catalog. Each specialist tool has its own prerequisites. Codex records what it exercised and which checks remain open.
@@ -64,6 +64,7 @@ An address field may need only an interface review. Motion and 3D specialists co
 | Interface review | [Jakub Krehel](https://github.com/jakubkrehel/skills) | Investigate a particular label, layout, focus state or change to a flow. |
 | Critique and polish | [Impeccable](https://github.com/pbakaus/impeccable) | Prioritize improvements to a specific screen or component. |
 | Quality review | [Anti-slop](https://github.com/miqdadbadjuber/anti-slop) | Check real content, narrow layouts and controls in the chosen direction. |
+| UI diagnosis | [Unslop Anything](https://github.com/erkamyaman/unslop-anything) | Diagnose task friction and generic-looking web or mobile UI; verify detector hits in context. |
 | Animation | [GSAP Skills](https://github.com/greensock/gsap-skills) | Implement a timeline and check how it behaves with reduced motion. |
 | Scroll narrative | [Scroll Craft](https://github.com/nateherkai/scroll-craft) | Plan transitions when the story unfolds as the reader scrolls. |
 | Camera flight | [Scroll World](https://github.com/oso95/scroll-world) | Connect scenes into one continuous camera journey. |
@@ -111,6 +112,6 @@ For a manual install, copy the entire `skills/design-team` folder, including `re
 
 - How Codex selects methods and hands off results. [Coordinator instructions](skills/design-team/SKILL.md)
 - Reviewed revisions, prerequisites and limits for each source. [Routing catalog](skills/design-team/references/catalog.md)
-- Package checks, installation tests and browser fixtures. End-to-end execution across all twelve upstream tools remains unverified. [Validation record](VALIDATION.md)
+- Package checks, installation tests and browser fixtures. End-to-end execution across all thirteen upstream tools remains unverified. [Validation record](VALIDATION.md)
 
 Design Team follows the project-based selection model from [Security Team](https://github.com/imnwngr/security-team) and draws on the [design-skills collection](https://github.com/stars/imnwngr/lists/design-skills).
