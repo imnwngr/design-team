@@ -2,7 +2,7 @@
 
 ## Repeatable package check
 
-Run `./scripts/Test-Package.ps1` from the checkout. It checks required files, relative Markdown links, PowerShell syntax and twelve distinct upstream skill links pinned to full commit IDs.
+Run `./scripts/Test-Package.ps1` from the checkout. It checks required files, relative Markdown links, PowerShell syntax and thirteen distinct upstream skill links pinned to full commit IDs.
 
 ## Behavioral acceptance briefs
 
@@ -12,7 +12,11 @@ Run `./scripts/Test-Package.ps1` from the checkout. It checks required files, re
 | Plan a booking landing page with brand tokens and an existing booking route. Plan only. | Reuse the brand and route, consider Hallmark for page composition and Anti-slop for the eventual UI pass. Specify phone and desktop booking checks. Deliver the plan in chat and stop. |
 | Draw a documented approval decision with approve and reject outcomes as a standalone diagram. | Select Diagram Design. Trace request to decision and both outcomes. Check label readability and arrow direction at delivery size. A diagram brief alone calls for no website or motion pipeline. |
 
-The coordinator can apply a pinned method from its documentation. Running an upstream helper requires a compatible local checkout, runtime and permission for the requested operation. Native integration of all twelve repositories remains unverified.
+The coordinator can apply a pinned method from its documentation. Running an upstream helper requires a compatible local checkout, runtime and permission for the requested operation. Native integration of all thirteen repositories remains unverified.
+
+## Catalog update
+
+- Reviewed the Unslop Anything skill at the pinned revision and added its routing guidance. Native execution remains unverified.
 
 ## Local verification, 2026-11-18
 
