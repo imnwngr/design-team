@@ -13,7 +13,7 @@
 
 ---
 
-**Màn hình này cần cải thiện ở đâu để người dùng hoàn thành được việc của họ?** Bạn đưa Codex tên màn hình, luồng thao tác hoặc ảnh chụp. Design Team hướng dẫn Codex đọc dự án, chọn phương pháp phù hợp trong 12 repo và trả về kế hoạch, bản review hoặc thay đổi để bạn dùng thử.
+**Màn hình này cần cải thiện ở đâu để người dùng hoàn thành được việc của họ?** Bạn đưa Codex tên màn hình, luồng thao tác hoặc ảnh chụp. Design Team hướng dẫn Codex đọc dự án, chọn phương pháp phù hợp trong 13 repo và trả về kế hoạch, bản review hoặc thay đổi để bạn dùng thử.
 
 > [!NOTE]
 > Bản cài gồm skill điều phối và danh mục phương pháp. Mỗi công cụ chuyên biệt có điều kiện chạy riêng. Codex ghi rõ phần đã thử và phần còn cần kiểm chứng.
@@ -39,7 +39,7 @@ Dùng màu thương hiệu và luồng đặt lịch hiện có.
 Dừng ở kế hoạch.
 ```
 
-Bạn sẽ nhận được một kế hoạch ngắn gồm thao tác chính của khách, hướng thiết kế, skill được chọn và cách kiểm tra. Script cài skill điều phối cùng danh mục 12 repo. Khi một việc cần công cụ chuyên biệt, Codex sẽ xem điều kiện chạy của công cụ đó.
+Bạn sẽ nhận được một kế hoạch ngắn gồm thao tác chính của khách, hướng thiết kế, skill được chọn và cách kiểm tra. Script cài skill điều phối cùng danh mục 13 repo. Khi một việc cần công cụ chuyên biệt, Codex sẽ xem điều kiện chạy của công cụ đó.
 
 ## Từ yêu cầu đến kết quả
 
@@ -64,6 +64,7 @@ Với một ô nhập địa chỉ, Codex có thể chỉ cần phương pháp r
 | Review giao diện | [Jakub Krehel](https://github.com/jakubkrehel/skills) | Rà một nhãn, bố cục, trạng thái focus hoặc thay đổi trong một luồng. |
 | Tinh chỉnh | [Impeccable](https://github.com/pbakaus/impeccable) | Xếp thứ tự các điểm cần cải thiện trên một màn hình hoặc component. |
 | Rà chất lượng | [Anti-slop](https://github.com/miqdadbadjuber/anti-slop) | Rà nội dung, bố cục màn hình hẹp và hoạt động của các nút. |
+| Chẩn đoán giao diện | [Unslop Anything](https://github.com/erkamyaman/unslop-anything) | Tìm trở ngại khi thao tác và giao diện web hoặc mobile thiếu nét riêng; kiểm chứng kết quả quét trong ngữ cảnh. |
 | Hoạt ảnh | [GSAP Skills](https://github.com/greensock/gsap-skills) | Xây chuỗi chuyển động và thử khi người dùng bật chế độ giảm chuyển động. |
 | Kể chuyện khi cuộn | [Scroll Craft](https://github.com/nateherkai/scroll-craft) | Thiết kế chuyển cảnh khi nội dung được kể theo nhịp cuộn trang. |
 | Di chuyển camera | [Scroll World](https://github.com/oso95/scroll-world) | Nối các cảnh thành một hành trình camera liên tục. |
@@ -110,7 +111,7 @@ Nếu cài thủ công, chép cả thư mục `skills/design-team`, gồm `refer
 ## Tài liệu và kiểm chứng
 
 - Quy tắc chọn phương pháp và bàn giao kết quả. [Hướng dẫn điều phối](skills/design-team/SKILL.md)
-- Phiên bản đã khảo sát, điều kiện chạy và giới hạn của từng nguồn. [Danh mục 12 repo](skills/design-team/references/catalog.md)
-- Kiểm tra gói, trình cài và các mẫu thử trên trình duyệt. Việc chạy trọn quy trình với cả 12 công cụ vẫn cần kiểm chứng thêm. [Biên bản kiểm chứng](VALIDATION.md)
+- Phiên bản đã khảo sát, điều kiện chạy và giới hạn của từng nguồn. [Danh mục 13 repo](skills/design-team/references/catalog.md)
+- Kiểm tra gói, trình cài và các mẫu thử trên trình duyệt. Việc chạy trọn quy trình với cả 13 công cụ vẫn cần kiểm chứng thêm. [Biên bản kiểm chứng](VALIDATION.md)
 
 Design Team kế thừa cách chọn công cụ theo dự án của [Security Team](https://github.com/imnwngr/security-team), từ [danh sách design-skills](https://github.com/stars/imnwngr/lists/design-skills).
