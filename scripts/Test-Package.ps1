@@ -26,5 +26,5 @@ foreach ($doc in Get-ChildItem -LiteralPath $root -Filter '*.md' -Recurse -File)
 $catalog = Get-Content -Raw -LiteralPath (Join-Path $root 'skills/design-team/references/catalog.md')
 $pins = [regex]::Matches($catalog, 'https://github\.com/([\w.-]+/[\w.-]+)/blob/[0-9a-f]{40}/[^)\s]*SKILL\.md\)')
 $repos = @($pins | ForEach-Object { $_.Groups[1].Value } | Sort-Object -Unique)
-if ($pins.Count -ne 12 -or $repos.Count -ne 12) { throw 'Expected 12 distinct pinned skill entries' }
-Write-Output 'Package OK. Required files, local links, PowerShell syntax and 12 catalog pins passed.'
+if ($pins.Count -ne 13 -or $repos.Count -ne 13) { throw 'Expected 13 distinct pinned skill entries' }
+Write-Output 'Package OK. Required files, local links, PowerShell syntax and 13 catalog pins passed.'
