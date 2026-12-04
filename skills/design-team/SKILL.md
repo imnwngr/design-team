@@ -1,6 +1,6 @@
 ---
 name: design-team
-description: Plan, review, build or redesign interfaces and branded diagrams using a twelve-repository design catalog. Use for project-specific design direction, interface critique and implementation with visual or interaction verification.
+description: Plan, review, build or redesign interfaces and branded diagrams using a thirteen-repository design catalog. Use for project-specific design direction, interface critique and implementation with visual or interaction verification.
 ---
 
 # Design Team
@@ -21,6 +21,6 @@ Read selected upstream guidance from an available checkout or its pinned link. C
 
 ## Verify and hand off
 
-- For changed UI, exercise the primary task on desktop and narrow mobile widths. Check keyboard, focus, error recovery and relevant loading or empty states. For animation, check reduced motion and content access. Use Anti-slop for final UI quality review when available.
+- For changed UI, exercise the primary task on desktop and narrow mobile widths. Check keyboard, focus, error recovery and relevant loading or empty states. For animation, check reduced motion and content access. Choose Anti-slop or Unslop Anything for a final UI quality review when appropriate.
 - For diagrams, trace relationships and branches against source facts. Inspect label legibility, connector endpoints and clipping at the delivery size. For a 3D model, compare a rendered viewpoint with the supplied reference and test the intended controls.
 - Deliver the artifact or findings with methods used, evidence and coverage gaps. Give the route, viewport, interaction or file location behind each material claim. When browser testing is unavailable, distinguish source observations from behavior still awaiting verification.
