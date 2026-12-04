@@ -26,6 +26,10 @@ Use the Codex entry for a scoped critique, audit or polish pass. Select the meth
 
 Apply the quality filter after establishing direction. Select modules for copy, accessibility and responsive behavior as needed. The rules are readable directly. Runtime checks need a working project and browser. Trace each failure to a visible element, control or state. [Upstream skill](https://github.com/miqdadbadjuber/anti-slop/blob/57b92d497a67c226b060b71c6f263c8631f37da4/skills/antislop/SKILL.md)
 
+## erkamyaman/unslop-anything
+
+Choose for a scoped web or mobile diagnosis of generic-looking UI and task friction, or for a requested polish. Review is read-only; use the detector as supporting evidence and verify its hits in context. The detector needs Node and a local checkout. Its default review records a visit, so omit that write for a read-only review. For changes, preserve the existing brand and controls, compare before and after, and check the affected tasks and screen sizes. Anti-slop is an alternative for a broader quality filter; select the method that fits the issue. [Upstream skill](https://github.com/erkamyaman/unslop-anything/blob/8d86d9b669606b08124a71f55c3070ba74530696/skills/unslop-anything/SKILL.md)
+
 ## greensock/gsap-skills
 
 Use for a feature that needs GSAP. Select the matching timeline, framework or ScrollTrigger module. Check installed library and plugin versions. Verify replay, navigation cleanup and reduced motion. Simple transitions may be covered by existing CSS. [Upstream skill](https://github.com/greensock/gsap-skills/blob/aed9cfd3277740755f6bfc1155c7aa645403b760/skills/gsap-core/SKILL.md)
