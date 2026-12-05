@@ -1,16 +1,17 @@
 [CmdletBinding(SupportsShouldProcess)]
 param(
     [string]$Destination = (Join-Path $HOME '.agents/skills/design-team'),
-    [switch]$IncludeUpstream
+    [Alias('IncludeUpstream')]
+    [switch]$InstallAllSkills
 )
 
 $ErrorActionPreference = 'Stop'
 $source = Join-Path $PSScriptRoot '../skills/design-team'
 $target = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($Destination)
-if ((Test-Path -LiteralPath $target) -and !$IncludeUpstream) {
+if ((Test-Path -LiteralPath $target) -and !$InstallAllSkills) {
     throw "Destination already exists: $target"
 }
-if ($IncludeUpstream) {
+if ($InstallAllSkills) {
     $python = Get-Command python3 -ErrorAction SilentlyContinue
     if (!$python) { $python = Get-Command python -ErrorAction SilentlyContinue }
     if (!$python) { throw 'Python 3 is required to install upstream skills.' }
@@ -48,10 +49,10 @@ if (!(Test-Path -LiteralPath $target) -and $PSCmdlet.ShouldProcess($target, 'Ins
             }
         }
     }
-} elseif ($IncludeUpstream -and (Test-Path -LiteralPath $target)) {
+} elseif ($InstallAllSkills -and (Test-Path -LiteralPath $target)) {
     Write-Output "Skipped ${target}: already exists (version not checked)"
 }
-if ($IncludeUpstream -and $PSCmdlet.ShouldProcess((Split-Path -Parent $target), 'Install pinned upstream skills')) {
+if ($InstallAllSkills -and $PSCmdlet.ShouldProcess((Split-Path -Parent $target), 'Install pinned upstream skills')) {
     & $python.Source (Join-Path $PSScriptRoot 'install-upstream.py') $target
     if ($LASTEXITCODE -ne 0) { throw 'Upstream installation failed. Existing skills were not replaced.' }
 }
