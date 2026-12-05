@@ -14,6 +14,11 @@ Run `./scripts/Test-Package.ps1` from the checkout. It checks required files, re
 
 The coordinator can apply a pinned method from its documentation. Running an upstream helper requires a compatible local checkout, runtime and permission for the requested operation. Native integration of all thirteen repositories remains unverified.
 
+## Optional upstream installation, 2026-12-05
+
+- On Linux with PowerShell 7, Python 3 and Git, installed the coordinator and 57 skill directories from all 13 pinned repositories into a temporary skills folder. This checks file installation, not automatic discovery in Codex or execution of the upstream workflows.
+- Checked both preview modes leave the destination absent and the default installer refuses to overwrite an existing coordinator. The full installer reports existing skills and skips them without checking their versions.
+
 ## Catalog update
 
 - Reviewed the Unslop Anything skill at the pinned revision and added its routing guidance. Native execution remains unverified.
