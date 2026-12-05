@@ -4,7 +4,7 @@ param()
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
 foreach ($path in @('README.md', 'README.vi.md', 'VALIDATION.md', 'scripts/Install-Skill.ps1',
-    'skills/design-team/SKILL.md', 'skills/design-team/agents/openai.yaml',
+    'scripts/install-upstream.py', 'skills/design-team/SKILL.md', 'skills/design-team/agents/openai.yaml',
     'skills/design-team/references/catalog.md')) {
     if (!(Test-Path -LiteralPath (Join-Path $root $path) -PathType Leaf)) { throw "Missing $path" }
 }
