@@ -107,8 +107,8 @@ Vị trí cài mặc định là `~/.agents/skills/design-team`. Muốn dùng ri
 Để cài thêm các skill từ cả 13 repo trong danh mục, cần Python 3 và Git:
 
 ```powershell
-./scripts/Install-Skill.ps1 -IncludeUpstream -WhatIf
-./scripts/Install-Skill.ps1 -IncludeUpstream
+./scripts/Install-Skill.ps1 -InstallAllSkills -WhatIf
+./scripts/Install-Skill.ps1 -InstallAllSkills
 ```
 
 Script tải đúng các commit đã ghim và cài các thư mục skill chính của từng repo ngang hàng với `design-team`, trong cùng thư mục skills. Một repo có thể chứa nhiều skill. Thư mục đã tồn tại, kể cả `design-team`, được bỏ qua mà không kiểm tra phiên bản hay ghi đè; xem kết quả để biết mục nào đã bỏ qua. Dùng thêm `-Destination` để chọn thư mục skills khác. Việc tải cần kết nối mạng. Tùy chọn này chỉ cài file skill, không cài Node, các gói Python, trình duyệt, ffmpeg hay công cụ phụ thuộc khác. Một số quy trình upstream vẫn có thể cần toàn bộ repo hoặc dịch vụ bên ngoài. Nếu tải thất bại, skill điều phối có thể đã được cài; hãy chạy lại sau khi khắc phục. Nếu sao chép thất bại, thư mục skill mới có thể chưa đầy đủ và cần kiểm tra trước khi chạy lại.
