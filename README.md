@@ -107,8 +107,8 @@ The default installation lives at `~/.agents/skills/design-team`. To install onl
 To also install the skills from all thirteen catalog repositories, use Python 3 and Git with the optional switch:
 
 ```powershell
-./scripts/Install-Skill.ps1 -IncludeUpstream -WhatIf
-./scripts/Install-Skill.ps1 -IncludeUpstream
+./scripts/Install-Skill.ps1 -InstallAllSkills -WhatIf
+./scripts/Install-Skill.ps1 -InstallAllSkills
 ```
 
 The installer downloads the catalog’s pinned commits and copies each repository’s canonical skill directories beside `design-team` in the same skills folder. Some repositories contain multiple skills. Existing directories are skipped without checking their version or overwriting them, including an existing `design-team`; review the output to see what was skipped. Use `-Destination` with the switch to choose a different parent skills folder. Downloads require network access. The switch installs skill files, not Node, Python packages, browsers, ffmpeg or other prerequisites. Some upstream workflows may still require a complete repository checkout or external services. If a download fails, the coordinator may already be installed; rerun the command after resolving the error. A failed file copy may leave a partial new skill directory that must be inspected before retrying.
