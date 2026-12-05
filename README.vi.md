@@ -16,7 +16,7 @@
 **Màn hình này cần cải thiện ở đâu để người dùng hoàn thành được việc của họ?** Bạn đưa Codex tên màn hình, luồng thao tác hoặc ảnh chụp. Design Team hướng dẫn Codex đọc dự án, chọn phương pháp phù hợp trong 13 repo và trả về kế hoạch, bản review hoặc thay đổi để bạn dùng thử.
 
 > [!NOTE]
-> Bản cài gồm skill điều phối và danh mục phương pháp. Mỗi công cụ chuyên biệt có điều kiện chạy riêng. Codex ghi rõ phần đã thử và phần còn cần kiểm chứng.
+> Mặc định, bản cài gồm skill điều phối và danh mục phương pháp; bạn cũng có thể chọn cài thêm các skill upstream. Mỗi công cụ chuyên biệt có điều kiện chạy riêng. Codex ghi rõ phần đã thử và phần còn cần kiểm chứng.
 
 ## Bắt đầu
 
@@ -104,7 +104,16 @@ Vị trí cài mặc định là `~/.agents/skills/design-team`. Muốn dùng ri
 ./scripts/Install-Skill.ps1 -Destination 'C:\dev\my-project\.agents\skills\design-team'
 ```
 
-Nếu cài thủ công, chép cả thư mục `skills/design-team`, gồm `references` và `agents`, tới vị trí đó. Script yêu cầu thư mục đích mới để giữ nguyên bản đã cài.
+Để cài thêm các skill từ cả 13 repo trong danh mục, cần Python 3 và Git:
+
+```powershell
+./scripts/Install-Skill.ps1 -IncludeUpstream -WhatIf
+./scripts/Install-Skill.ps1 -IncludeUpstream
+```
+
+Script tải đúng các commit đã ghim và cài các thư mục skill chính của từng repo ngang hàng với `design-team`, trong cùng thư mục skills. Một repo có thể chứa nhiều skill. Thư mục đã tồn tại, kể cả `design-team`, được bỏ qua mà không kiểm tra phiên bản hay ghi đè; xem kết quả để biết mục nào đã bỏ qua. Dùng thêm `-Destination` để chọn thư mục skills khác. Việc tải cần kết nối mạng. Tùy chọn này chỉ cài file skill, không cài Node, các gói Python, trình duyệt, ffmpeg hay công cụ phụ thuộc khác. Một số quy trình upstream vẫn có thể cần toàn bộ repo hoặc dịch vụ bên ngoài. Nếu tải thất bại, skill điều phối có thể đã được cài; hãy chạy lại sau khi khắc phục. Nếu sao chép thất bại, thư mục skill mới có thể chưa đầy đủ và cần kiểm tra trước khi chạy lại.
+
+Nếu cài thủ công, chép cả thư mục `skills/design-team`, gồm `references` và `agents`, tới vị trí đó. Khi không dùng tùy chọn trên, script yêu cầu thư mục đích mới để giữ nguyên bản đã cài.
 
 </details>
 
