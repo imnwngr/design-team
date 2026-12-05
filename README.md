@@ -16,7 +16,7 @@
 **What does this screen need so people can finish their task?** Give Codex a screen, flow or screenshot. Design Team guides it through the project, selects methods from thirteen repositories and returns the plan, review or working change you asked for.
 
 > [!NOTE]
-> The package installs the coordinating skill and its catalog. Each specialist tool has its own prerequisites. Codex records what it exercised and which checks remain open.
+> By default the package installs the coordinating skill and its catalog. You can also install the pinned upstream skills alongside it. Each specialist tool has its own prerequisites. Codex records what it exercised and which checks remain open.
 
 ## Quick start
 
@@ -104,7 +104,16 @@ The default installation lives at `~/.agents/skills/design-team`. To install onl
 ./scripts/Install-Skill.ps1 -Destination 'C:\dev\my-project\.agents\skills\design-team'
 ```
 
-For a manual install, copy the entire `skills/design-team` folder, including `references` and `agents`, to that destination. The installer requires a new destination and preserves an existing installation.
+To also install the skills from all thirteen catalog repositories, use Python 3 and Git with the optional switch:
+
+```powershell
+./scripts/Install-Skill.ps1 -IncludeUpstream -WhatIf
+./scripts/Install-Skill.ps1 -IncludeUpstream
+```
+
+The installer downloads the catalog’s pinned commits and copies each repository’s canonical skill directories beside `design-team` in the same skills folder. Some repositories contain multiple skills. Existing directories are skipped without checking their version or overwriting them, including an existing `design-team`; review the output to see what was skipped. Use `-Destination` with the switch to choose a different parent skills folder. Downloads require network access. The switch installs skill files, not Node, Python packages, browsers, ffmpeg or other prerequisites. Some upstream workflows may still require a complete repository checkout or external services. If a download fails, the coordinator may already be installed; rerun the command after resolving the error. A failed file copy may leave a partial new skill directory that must be inspected before retrying.
+
+For a manual install, copy the entire `skills/design-team` folder, including `references` and `agents`, to that destination. Without the optional switch the installer requires a new destination and preserves an existing installation.
 
 </details>
 
