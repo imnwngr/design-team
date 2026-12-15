@@ -111,6 +111,10 @@ To also install the skills from all thirteen catalog repositories, use Python 3 
 ./scripts/Install-Skill.ps1 -InstallAllSkills
 ```
 
+The installer tries `python`, `python3`, then `py -3`, executing a Python 3.7+ probe before selecting an interpreter. Broken Microsoft Store aliases, launch failures and incompatible interpreters are skipped automatically; you do not need to disable Store aliases when a compatible interpreter is available. Executable paths and launcher arguments are kept separate, including paths containing spaces. `-WhatIf` runs the local preview without downloading repositories or changing installed skills. Coordinator-only installation does not require Python.
+
+Package validation includes these regression checks. Run `./scripts/Test-PythonDetection.ps1` for standalone offline interpreter detection and installer regression checks; it uses temporary fixtures and an available Python 3.7+ interpreter.
+
 The installer downloads the catalog’s pinned commits and copies each repository’s canonical skill directories beside `design-team` in the same skills folder. Some repositories contain multiple skills. Existing directories are skipped without checking their version or overwriting them, including an existing `design-team`; review the output to see what was skipped. Use `-Destination` with the switch to choose a different parent skills folder. Downloads require network access. The switch installs skill files, not Node, Python packages, browsers, ffmpeg or other prerequisites. Some upstream workflows may still require a complete repository checkout or external services. If a download fails, the coordinator may already be installed; rerun the command after resolving the error. A failed file copy may leave a partial new skill directory that must be inspected before retrying.
 
 For a manual install, copy the entire `skills/design-team` folder, including `references` and `agents`, to that destination. Without the optional switch the installer requires a new destination and preserves an existing installation.

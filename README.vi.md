@@ -111,6 +111,10 @@ Vị trí cài mặc định là `~/.agents/skills/design-team`. Muốn dùng ri
 ./scripts/Install-Skill.ps1 -InstallAllSkills
 ```
 
+Script lần lượt thử `python`, `python3`, rồi `py -3`, chạy kiểm tra Python 3.7+ thực tế trước khi chọn. Alias Microsoft Store bị lỗi, chương trình không khởi chạy được và trình thông dịch không tương thích sẽ được bỏ qua tự động; không cần tắt alias Store khi đã có trình thông dịch tương thích. Đường dẫn chương trình và đối số launcher được giữ riêng, kể cả khi đường dẫn có dấu cách. `-WhatIf` chỉ chạy bản xem trước cục bộ, không tải repo hay thay đổi skill đã cài. Cài riêng skill điều phối không cần Python.
+
+Kiểm tra gói đã bao gồm các ca hồi quy này. Chạy riêng `./scripts/Test-PythonDetection.ps1` để kiểm tra hồi quy ngoại tuyến cho việc chọn Python và cài đặt; bộ kiểm tra dùng dữ liệu tạm và một trình thông dịch Python 3.7+ có sẵn.
+
 Script tải đúng các commit đã ghim và cài các thư mục skill chính của từng repo ngang hàng với `design-team`, trong cùng thư mục skills. Một repo có thể chứa nhiều skill. Thư mục đã tồn tại, kể cả `design-team`, được bỏ qua mà không kiểm tra phiên bản hay ghi đè; xem kết quả để biết mục nào đã bỏ qua. Dùng thêm `-Destination` để chọn thư mục skills khác. Việc tải cần kết nối mạng. Tùy chọn này chỉ cài file skill, không cài Node, các gói Python, trình duyệt, ffmpeg hay công cụ phụ thuộc khác. Một số quy trình upstream vẫn có thể cần toàn bộ repo hoặc dịch vụ bên ngoài. Nếu tải thất bại, skill điều phối có thể đã được cài; hãy chạy lại sau khi khắc phục. Nếu sao chép thất bại, thư mục skill mới có thể chưa đầy đủ và cần kiểm tra trước khi chạy lại.
 
 Nếu cài thủ công, chép cả thư mục `skills/design-team`, gồm `references` và `agents`, tới vị trí đó. Khi không dùng tùy chọn trên, script yêu cầu thư mục đích mới để giữ nguyên bản đã cài.

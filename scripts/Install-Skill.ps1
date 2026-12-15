@@ -12,13 +12,13 @@ if ((Test-Path -LiteralPath $target) -and !$InstallAllSkills) {
     throw "Destination already exists: $target"
 }
 if ($InstallAllSkills) {
-    $python = Get-Command python3 -ErrorAction SilentlyContinue
-    if (!$python) { $python = Get-Command python -ErrorAction SilentlyContinue }
-    if (!$python) { throw 'Python 3 is required to install upstream skills.' }
+    . (Join-Path $PSScriptRoot 'Resolve-Python.ps1')
+    $python = Resolve-Python
+    $pythonArguments = @($python.Arguments)
     if (!(Get-Command git -ErrorAction SilentlyContinue)) { throw 'Git is required to install upstream skills.' }
     if ($WhatIfPreference) {
         Write-Output "Would install or skip existing Design Team at $target"
-        & $python.Source (Join-Path $PSScriptRoot 'install-upstream.py') $target --preview
+        & $python.Executable @pythonArguments (Join-Path $PSScriptRoot 'install-upstream.py') $target --preview
         if ($LASTEXITCODE -ne 0) { throw 'Could not preview upstream installation.' }
         return
     }
@@ -53,6 +53,6 @@ if (!(Test-Path -LiteralPath $target) -and $PSCmdlet.ShouldProcess($target, 'Ins
     Write-Output "Skipped ${target}: already exists (version not checked)"
 }
 if ($InstallAllSkills -and $PSCmdlet.ShouldProcess((Split-Path -Parent $target), 'Install pinned upstream skills')) {
-    & $python.Source (Join-Path $PSScriptRoot 'install-upstream.py') $target
+    & $python.Executable @pythonArguments (Join-Path $PSScriptRoot 'install-upstream.py') $target
     if ($LASTEXITCODE -ne 0) { throw 'Upstream installation failed. Existing skills were not replaced.' }
 }

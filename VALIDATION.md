@@ -4,6 +4,15 @@
 
 Run `./scripts/Test-Package.ps1` from the checkout. It checks required files, relative Markdown links, PowerShell syntax and thirteen distinct upstream skill links pinned to full commit IDs.
 
+Run `./scripts/Test-PythonDetection.ps1` for offline regression checks. It is also run by package validation and requires an available Python 3.7+ interpreter, PowerShell and Git, but no additional test framework. It probes the real interpreter, then uses temporary executable fixtures and isolated command discovery to cover selection order, broken Store aliases, launch errors, invalid probe output, multiple applications with the same name, missing interpreters, rejection of Python 3.6 through the real probe, spaced paths and `py -3` argument preservation. It exercises both installer branches, preview behavior, the `IncludeUpstream` alias, overwrite refusal and coordinator-only installation. Upstream execution is simulated during installation checks; no repositories are downloaded and no global skills are changed.
+
+## Python detection fix, 2026-12-15
+
+- Replaced discovery-only Python selection and the local duplicate-`python` workaround with execution-based Python 3.7+ detection: `python`, `python3`, then `py -3`. Both upstream invocation paths preserve the selected executable and launcher arguments.
+- On Windows with PowerShell 7.5.4 and Python 3.15.2, the package check and all 16 offline regression checks passed. The actual default-destination `-InstallAllSkills -WhatIf` preview listed all 13 pinned repositories successfully. Before/after snapshots matched all 4,535 global skill file hashes and the count of 229 skill directories.
+- Linux and macOS compatibility relies on portable PowerShell command discovery, argument splatting and Python standard-library probing; this session has no Linux or macOS runtime verification. Windows PowerShell 5.1 execution was attempted but blocked by its script execution policy. No policy or system settings were changed.
+- The real `-InstallAllSkills -WhatIf` preview reads the local catalog only. Full upstream downloads and third-party workflow execution are outside this offline regression check.
+
 ## Behavioral acceptance briefs
 
 | Input | Expected decision and evidence |
