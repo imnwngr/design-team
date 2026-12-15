@@ -25,7 +25,10 @@ You’ll need access to this repository, Git, PowerShell and Codex. Run these co
 ```powershell
 git clone https://github.com/imnwngr/design-team.git
 cd design-team
+# Optional package check. Requires Git and Python 3.7+.
 ./scripts/Test-Package.ps1
+
+# Preview and install the coordinator without Python.
 ./scripts/Install-Skill.ps1 -WhatIf
 ./scripts/Install-Skill.ps1
 ```
@@ -104,7 +107,7 @@ The default installation lives at `~/.agents/skills/design-team`. To install onl
 ./scripts/Install-Skill.ps1 -Destination 'C:\dev\my-project\.agents\skills\design-team'
 ```
 
-To also install the skills from all thirteen catalog repositories, use Python 3 and Git with the optional switch:
+To include skills from all 13 repositories, run the following commands with Git and Python 3.7+. The preview works offline. Installation needs network access.
 
 ```powershell
 ./scripts/Install-Skill.ps1 -InstallAllSkills -WhatIf
@@ -115,7 +118,7 @@ The installer tries `python`, `python3`, then `py -3`, executing a Python 3.7+ p
 
 Package validation includes these regression checks. Run `./scripts/Test-PythonDetection.ps1` for standalone offline interpreter detection and installer regression checks; it uses temporary fixtures and an available Python 3.7+ interpreter.
 
-The installer downloads the catalog’s pinned commits and copies each repository’s canonical skill directories beside `design-team` in the same skills folder. Some repositories contain multiple skills. Existing directories are skipped without checking their version or overwriting them, including an existing `design-team`; review the output to see what was skipped. Use `-Destination` with the switch to choose a different parent skills folder. Downloads require network access. The switch installs skill files, not Node, Python packages, browsers, ffmpeg or other prerequisites. Some upstream workflows may still require a complete repository checkout or external services. If a download fails, the coordinator may already be installed; rerun the command after resolving the error. A failed file copy may leave a partial new skill directory that must be inspected before retrying.
+The installer downloads the catalog’s pinned commits and copies each repository’s canonical skill directories beside `design-team` in the same skills folder. Some repositories contain multiple skills. Existing directories are skipped without checking their version or overwriting them, including an existing `design-team`; review the output to see what was skipped. Set `-Destination` to the coordinator directory itself. Specialist skills go beside it. The switch installs skill files, not Node, Python packages, browsers, ffmpeg or other prerequisites. Some upstream workflows may still require a complete repository checkout or external services. If a download fails, the coordinator may already be installed; rerun the command after resolving the error. A failed file copy may leave a partial new skill directory that must be inspected before retrying.
 
 For a manual install, copy the entire `skills/design-team` folder, including `references` and `agents`, to that destination. Without the optional switch the installer requires a new destination and preserves an existing installation.
 

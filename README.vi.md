@@ -25,7 +25,10 @@ Bạn cần quyền truy cập repo này, Git, PowerShell và Codex. Chạy các
 ```powershell
 git clone https://github.com/imnwngr/design-team.git
 cd design-team
+# Kiểm tra gói nếu muốn. Bước này cần Git và Python 3.7+.
 ./scripts/Test-Package.ps1
+
+# Xem trước và cài riêng skill điều phối, không cần Python.
 ./scripts/Install-Skill.ps1 -WhatIf
 ./scripts/Install-Skill.ps1
 ```
@@ -104,7 +107,7 @@ Vị trí cài mặc định là `~/.agents/skills/design-team`. Muốn dùng ri
 ./scripts/Install-Skill.ps1 -Destination 'C:\dev\my-project\.agents\skills\design-team'
 ```
 
-Để cài thêm các skill từ cả 13 repo trong danh mục, cần Python 3 và Git:
+Để cài thêm skill từ cả 13 repo, dùng Git và Python 3.7+ để chạy các lệnh dưới đây. Có thể xem trước ngoại tuyến. Khi cài cần có kết nối mạng.
 
 ```powershell
 ./scripts/Install-Skill.ps1 -InstallAllSkills -WhatIf
@@ -115,7 +118,7 @@ Script lần lượt thử `python`, `python3`, rồi `py -3`, chạy kiểm tra
 
 Kiểm tra gói đã bao gồm các ca hồi quy này. Chạy riêng `./scripts/Test-PythonDetection.ps1` để kiểm tra hồi quy ngoại tuyến cho việc chọn Python và cài đặt; bộ kiểm tra dùng dữ liệu tạm và một trình thông dịch Python 3.7+ có sẵn.
 
-Script tải đúng các commit đã ghim và cài các thư mục skill chính của từng repo ngang hàng với `design-team`, trong cùng thư mục skills. Một repo có thể chứa nhiều skill. Thư mục đã tồn tại, kể cả `design-team`, được bỏ qua mà không kiểm tra phiên bản hay ghi đè; xem kết quả để biết mục nào đã bỏ qua. Dùng thêm `-Destination` để chọn thư mục skills khác. Việc tải cần kết nối mạng. Tùy chọn này chỉ cài file skill, không cài Node, các gói Python, trình duyệt, ffmpeg hay công cụ phụ thuộc khác. Một số quy trình upstream vẫn có thể cần toàn bộ repo hoặc dịch vụ bên ngoài. Nếu tải thất bại, skill điều phối có thể đã được cài; hãy chạy lại sau khi khắc phục. Nếu sao chép thất bại, thư mục skill mới có thể chưa đầy đủ và cần kiểm tra trước khi chạy lại.
+Script tải đúng các commit đã ghim và cài các thư mục skill chính của từng repo ngang hàng với `design-team`, trong cùng thư mục skills. Một repo có thể chứa nhiều skill. Thư mục đã tồn tại, kể cả `design-team`, được bỏ qua mà không kiểm tra phiên bản hay ghi đè; xem kết quả để biết mục nào đã bỏ qua. Đặt `-Destination` trỏ tới chính thư mục `design-team`. Các skill chuyên biệt sẽ nằm ngang hàng với thư mục này. Tùy chọn này chỉ cài file skill, không cài Node, các gói Python, trình duyệt, ffmpeg hay công cụ phụ thuộc khác. Một số quy trình upstream vẫn có thể cần toàn bộ repo hoặc dịch vụ bên ngoài. Nếu tải thất bại, skill điều phối có thể đã được cài; hãy chạy lại sau khi khắc phục. Nếu sao chép thất bại, thư mục skill mới có thể chưa đầy đủ và cần kiểm tra trước khi chạy lại.
 
 Nếu cài thủ công, chép cả thư mục `skills/design-team`, gồm `references` và `agents`, tới vị trí đó. Khi không dùng tùy chọn trên, script yêu cầu thư mục đích mới để giữ nguyên bản đã cài.
 
